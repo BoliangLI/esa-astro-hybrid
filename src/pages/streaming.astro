@@ -1,0 +1,84 @@
+---
+import Layout from "../layouts/Layout.astro";
+import StreamedChunk from "../components/StreamedChunk.astro";
+import DeferredIsland from "../components/DeferredIsland.astro";
+
+export const prerender = false;
+
+const shellStartMs = Date.now();
+const shellIso = new Date(shellStartMs).toISOString();
+---
+
+<Layout title="Streaming · HTML Stream & Server Islands">
+  <div class="space-y-8">
+    <header class="border-t-2 border-[var(--ink)] pt-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-xs border border-emerald-200 bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-800">
+          Streaming + Server Islands
+        </span>
+        <span class="font-mono text-xs text-[var(--ink-muted)]">
+          Astro HTML streaming · server:defer
+        </span>
+      </div>
+      <h1 class="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]">
+        Progressive HTML Streaming &amp; Server Islands
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+        The document header flushed at{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 font-mono text-xs">
+          {shellIso}
+        </code>
+        . Stages 01 and 02 stream inline in document order as their async promises settle;
+        Stage 03 renders out-of-band as an Astro Server Island (<code class="font-mono text-xs">server:defer</code>)
+        with an immediate fallback placeholder.
+      </p>
+    </header>
+
+    <div class="space-y-4">
+      <StreamedChunk
+        stageNumber="01 · STREAMED CHUNK"
+        title="Async Component #1"
+        delayMs={300}
+        shellStartMs={shellStartMs}
+        rows={[
+          { label: "Mechanism", value: "Inline HTML Stream" },
+          { label: "Simulated Delay", value: "300 ms" },
+          { label: "Server Runtime", value: `Node ${process.version}` },
+        ]}
+      />
+
+      <StreamedChunk
+        stageNumber="02 · STREAMED CHUNK"
+        title="Async Component #2"
+        delayMs={850}
+        shellStartMs={shellStartMs}
+        rows={[
+          { label: "Mechanism", value: "Inline HTML Stream" },
+          { label: "Simulated Delay", value: "850 ms" },
+          { label: "Server Runtime", value: `Node ${process.version}` },
+        ]}
+      />
+
+      <DeferredIsland server:defer delayMs={1100}>
+        <div
+          slot="fallback"
+          class="rounded-sm border border-dashed border-[var(--accent-border)] bg-[var(--surface)] p-5"
+        >
+          <div class="flex items-center justify-between pb-3">
+            <span class="font-mono text-xs font-semibold text-[var(--accent)]">
+              03 · SERVER ISLAND
+            </span>
+            <span class="font-mono text-xs text-[var(--ink-muted)]">
+              Loading deferred island (~1100 ms)...
+            </span>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div class="skeleton-bar h-8 rounded-xs"></div>
+            <div class="skeleton-bar h-8 rounded-xs"></div>
+            <div class="skeleton-bar h-8 rounded-xs"></div>
+          </div>
+        </div>
+      </DeferredIsland>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,94 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Hybrid rendering reference template built with Astro 7 for Alibaba Cloud ESA Pages.",
+} = Astro.props;
+
+const fullTitle = title
+  ? `${title} · ESA Astro Hybrid Rendering Template`
+  : "ESA Astro Hybrid Rendering Template";
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const navItems = [
+  { href: "/", label: "Overview" },
+  { href: "/ssg", label: "SSG" },
+  { href: "/isr", label: "ISR" },
+  { href: "/ssr", label: "SSR" },
+  { href: "/streaming", label: "Streaming" },
+  { href: "/api-demo", label: "API" },
+  { href: "/session", label: "Session" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{fullTitle}</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-xs">
+      <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
+        <div class="flex items-center gap-3 min-w-0">
+          <a
+            href="/"
+            class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--ink)] no-underline"
+          >
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-sm bg-[var(--ink)] font-mono text-[11px] font-bold text-white">
+              ESA
+            </span>
+            <span class="truncate">Astro Hybrid</span>
+          </a>
+          <span class="hidden whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)] md:inline-block">
+            Astro 7.4
+          </span>
+        </div>
+
+        <nav aria-label="Primary" class="flex items-center gap-1 overflow-x-auto">
+          {
+            navItems.map((item) => {
+              const active = currentPath === item.href;
+              return (
+                <a
+                  href={item.href}
+                  class={`whitespace-nowrap rounded-sm px-2.5 py-1.5 text-xs font-medium no-underline transition-colors ${
+                    active
+                      ? "bg-[var(--ink)] text-white"
+                      : "text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-5 py-10 sm:px-8 sm:py-12">
+      <slot />
+    </main>
+
+    <footer class="border-t border-[var(--border)] bg-[var(--surface)]">
+      <div class="mx-auto flex max-w-5xl flex-col gap-2 px-5 py-5 text-xs text-[var(--ink-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p class="m-0">
+          ESA Astro Hybrid Rendering Template · Alibaba Cloud ESA Pages
+        </p>
+        <p class="m-0 font-mono">
+          Astro 7 · Server Islands · Built-in Sessions
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
