@@ -7,6 +7,14 @@ export default defineConfig({
   adapter: node({
     mode: "standalone",
   }),
+  image: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "zos.alipayobjects.com",
+      },
+    ],
+  },
   session: {
     driver: sessionDrivers.memory(),
   },

@@ -1,0 +1,285 @@
+---
+import { Image } from "astro:assets";
+import staticArchitecture from "../assets/static-architecture.png";
+import Layout from "../layouts/Layout.astro";
+
+export const prerender = false;
+
+const REMOTE_IMAGE_URL =
+  "https://zos.alipayobjects.com/rmsportal/jkjgkEfvpUPVyRjUImniVslZfWPnJuuZ.png";
+---
+
+<Layout title="Image Optimization">
+  <div class="space-y-8">
+    <header class="border-t-2 border-[var(--ink)] pt-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="rounded-xs border border-sky-200 bg-sky-50 px-2 py-0.5 font-mono text-[11px] font-medium text-sky-800">
+          IMAGE · astro:assets
+        </span>
+        <span class="font-mono text-xs text-[var(--ink-muted)]">
+          Endpoint: /_image (on-demand)
+        </span>
+      </div>
+      <h1 class="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]">
+        Image Optimization
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
+        Demonstrates Astro{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          astro:assets
+        </code>{" "}
+        on-demand transformation through{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          /_image
+        </code>{" "}
+        (WebP transcoding and resizing) across remote HTTPS images, static ES imports from{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          src/assets/
+        </code>
+        , and direct relative paths from{" "}
+        <code class="rounded-xs bg-[var(--surface-subtle)] px-1 py-0.5 text-xs">
+          public/
+        </code>
+        .
+      </p>
+    </header>
+
+    <section class="grid gap-6 lg:grid-cols-3">
+      <article class="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+            01 · Remote Image
+          </span>
+          <span class="rounded-xs border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+            remotePatterns
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          External HTTPS PNG (1004 × 986) authorized in{" "}
+          <code class="font-mono">image.remotePatterns</code>, resized to 502 × 493 and
+          converted to WebP at quality 75 via <code class="font-mono">/_image</code>.
+        </p>
+        <div class="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <Image
+            id="img-remote"
+            src={REMOTE_IMAGE_URL}
+            alt="Remote PNG image optimized by Astro"
+            width={502}
+            height={493}
+            format="webp"
+            quality={75}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div
+          class="mt-auto pt-3"
+          data-telemetry-for="img-remote"
+        >
+          <div class="space-y-1.5 rounded-xs border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono text-[11px]">
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]">Decoded</span>
+              <span data-role="natural" class="text-[var(--ink)]">Loading...</span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]">Resolved URL</span>
+              <a
+                data-role="url"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="min-w-0 truncate text-right text-[var(--accent)] no-underline hover:underline"
+              >
+                --
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+            02 · Static Import
+          </span>
+          <span class="rounded-xs border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+            src/assets/
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          Imported from{" "}
+          <code class="font-mono">src/assets/static-architecture.png</code> (1280 × 800),
+          fingerprinted under <code class="font-mono">/_astro/</code> and converted to 640 ×
+          400 WebP at request time.
+        </p>
+        <div class="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <Image
+            id="img-static"
+            src={staticArchitecture}
+            alt="Statically imported architectural study optimized by Astro"
+            width={640}
+            height={400}
+            format="webp"
+            quality={75}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div
+          class="mt-auto pt-3"
+          data-telemetry-for="img-static"
+        >
+          <div class="space-y-1.5 rounded-xs border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono text-[11px]">
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]">Decoded</span>
+              <span data-role="natural" class="text-[var(--ink)]">Loading...</span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]">Resolved URL</span>
+              <a
+                data-role="url"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="min-w-0 truncate text-right text-[var(--accent)] no-underline hover:underline"
+              >
+                --
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="flex flex-col rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+            03 · Relative Path
+          </span>
+          <span class="rounded-xs border border-[var(--border)] bg-[var(--bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+            public/
+          </span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-[var(--ink-secondary)]">
+          Referenced via <code class="font-mono">/images/public-horizon.png</code> (1280 ×
+          800). In Astro, <code class="font-mono">public/</code> relative paths bypass{" "}
+          <code class="font-mono">/_image</code> and serve the static file directly.
+        </p>
+        <div class="mt-3 overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--bg)] aspect-[16/10]">
+          <Image
+            id="img-relative"
+            src="/images/public-horizon.png"
+            alt="Public relative path horizon study served directly by Astro"
+            width={640}
+            height={400}
+            loading="eager"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div
+          class="mt-auto pt-3"
+          data-telemetry-for="img-relative"
+        >
+          <div class="space-y-1.5 rounded-xs border border-[var(--border)] bg-[var(--bg)] px-3 py-2.5 font-mono text-[11px]">
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]">Decoded</span>
+              <span data-role="natural" class="text-[var(--ink)]">Loading...</span>
+            </div>
+            <div class="flex items-start justify-between gap-2">
+              <span class="shrink-0 text-[var(--ink-muted)]">Resolved URL</span>
+              <a
+                data-role="url"
+                href="#"
+                target="_blank"
+                rel="noreferrer"
+                class="min-w-0 truncate text-right text-[var(--accent)] no-underline hover:underline"
+              >
+                --
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
+      <h2 class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
+        Optimization Matrix
+      </h2>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
+              <th class="py-2 pr-4">Source Type</th>
+              <th class="py-2 pr-4">Input</th>
+              <th class="py-2 pr-4">Endpoint</th>
+              <th class="py-2">Notes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)] text-[var(--ink-secondary)]">
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-[var(--ink)]">Remote URL</td>
+              <td class="py-2.5 pr-4 font-mono">zos.alipayobjects.com/...</td>
+              <td class="py-2.5 pr-4 font-mono">/_image</td>
+              <td class="py-2.5">Authorized by image.remotePatterns, converted to WebP</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-[var(--ink)]">Static Import</td>
+              <td class="py-2.5 pr-4 font-mono">src/assets/static-architecture.png</td>
+              <td class="py-2.5 pr-4 font-mono">/_image</td>
+              <td class="py-2.5">Hashed /_astro asset, resized &amp; transcoded to WebP</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium text-[var(--ink)]">Relative Path</td>
+              <td class="py-2.5 pr-4 font-mono">/images/public-horizon.png</td>
+              <td class="py-2.5 pr-4 font-mono">Direct static</td>
+              <td class="py-2.5">Astro serves public/ assets verbatim without /_image</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const boxes = document.querySelectorAll<HTMLElement>("[data-telemetry-for]");
+    for (const box of boxes) {
+      const id = box.dataset.telemetryFor;
+      if (!id) continue;
+      const img = document.getElementById(id) as HTMLImageElement | null;
+      const naturalEl = box.querySelector<HTMLElement>('[data-role="natural"]');
+      const urlEl = box.querySelector<HTMLAnchorElement>('[data-role="url"]');
+      if (!img) continue;
+
+      const update = () => {
+        const raw = img.currentSrc || img.getAttribute("src") || "";
+        let display = raw;
+        try {
+          const parsed = new URL(raw, window.location.origin);
+          if (parsed.origin === window.location.origin) {
+            display = `${parsed.pathname}${parsed.search}`;
+          }
+        } catch {
+          // Keep raw
+        }
+        if (naturalEl) {
+          naturalEl.textContent =
+            img.naturalWidth > 0
+              ? `${img.naturalWidth} × ${img.naturalHeight}px`
+              : "Failed";
+        }
+        if (urlEl) {
+          urlEl.textContent = display;
+          urlEl.href = display;
+          urlEl.title = display;
+        }
+      };
+
+      if (img.complete && img.naturalWidth > 0) {
+        update();
+      } else {
+        img.addEventListener("load", update);
+        img.addEventListener("error", update);
+      }
+    }
+  </script>
+</Layout>

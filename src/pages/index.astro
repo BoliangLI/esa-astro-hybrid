@@ -37,6 +37,14 @@ const routes = [
       "Combines native top-to-bottom HTML streaming with an out-of-band Astro Server Island.",
   },
   {
+    path: "/image",
+    mode: "Image",
+    badgeClass: "bg-sky-50 text-sky-800 border-sky-200",
+    directive: "astro:assets (/_image)",
+    summary:
+      "Tests WebP resizing for remote URLs and static imports alongside direct public/ relative paths.",
+  },
+  {
     path: "/api-demo",
     mode: "API Routes",
     badgeClass: "bg-zinc-100 text-zinc-800 border-zinc-200",
