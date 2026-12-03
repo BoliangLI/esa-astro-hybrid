@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { messages } from "../i18n/messages";
 
 export const prerender = false;
 
@@ -14,50 +15,69 @@ const generatedAt = new Date().toISOString();
 const generationId = crypto.randomUUID().slice(0, 8);
 ---
 
-<Layout title="ISR · Edge Cache Revalidation">
+<Layout titleKey="isr.pageTitle">
   <div class="space-y-8">
     <header class="border-t-2 border-[var(--ink)] pt-5">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="rounded-xs border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800">
-          ISR · 10s s-maxage
+        <span
+          class="rounded-xs border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-800"
+          data-i18n="isr.badge"
+        >
+          {messages.en["isr.badge"]}
         </span>
         <span class="font-mono text-xs text-[var(--ink-muted)]">
           {cacheControl}
         </span>
       </div>
-      <h1 class="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]">
-        Incremental Static Regeneration
+      <h1
+        class="mt-3 text-2xl font-semibold tracking-tight text-[var(--ink)]"
+        data-i18n="isr.title"
+      >
+        {messages.en["isr.title"]}
       </h1>
-      <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]">
-        Astro implements edge ISR through on-demand rendering combined with shared-cache
-        HTTP headers. ESA edge nodes cache this HTML for 10 seconds and serve stale output
-        while revalidating in the background for another 60 seconds.
+      <p
+        class="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-secondary)]"
+        data-i18n="isr.description"
+      >
+        {messages.en["isr.description"]}
       </p>
     </header>
 
     <section class="grid gap-4 sm:grid-cols-3">
       <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-          Cached Snapshot (UTC)
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="isr.cachedSnapshot"
+        >
+          {messages.en["isr.cachedSnapshot"]}
         </div>
         <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
           {generatedAt}
         </div>
       </div>
       <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-          Generation ID
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="isr.generationId"
+        >
+          {messages.en["isr.generationId"]}
         </div>
         <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
           {generationId}
         </div>
       </div>
       <div class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-4">
-        <div class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-          Shared Cache TTL
+        <div
+          class="text-[11px] uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="isr.sharedCacheTtl"
+        >
+          {messages.en["isr.sharedCacheTtl"]}
         </div>
-        <div class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]">
-          10 seconds
+        <div
+          class="mt-1.5 font-mono text-sm font-semibold text-[var(--ink)]"
+          data-i18n="isr.sharedCacheTtlValue"
+        >
+          {messages.en["isr.sharedCacheTtlValue"]}
         </div>
       </div>
     </section>
@@ -69,24 +89,39 @@ const generationId = crypto.randomUUID().slice(0, 8);
       id="isr-clock"
     >
       <div class="flex flex-wrap items-baseline justify-between gap-2">
-        <span class="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]">
-          Edge Cache Freshness Window
+        <span
+          class="text-xs font-medium uppercase tracking-wider text-[var(--ink-muted)]"
+          data-i18n="isr.windowTitle"
+        >
+          {messages.en["isr.windowTitle"]}
         </span>
-        <span id="isr-now" class="font-mono text-xs text-[var(--ink-secondary)]">
-          Synchronizing...
+        <span
+          id="isr-now"
+          class="font-mono text-xs text-[var(--ink-secondary)]"
+          data-i18n="common.synchronizing"
+        >
+          {messages.en["common.synchronizing"]}
         </span>
       </div>
       <div class="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
         <div>
-          <div class="text-xs text-[var(--ink-muted)]">Elapsed Age</div>
+          <div class="text-xs text-[var(--ink-muted)]" data-i18n="isr.elapsedAge">
+            {messages.en["isr.elapsedAge"]}
+          </div>
           <div id="isr-age" class="mt-0.5 font-mono text-xl font-semibold text-[var(--ink)]">
             --
           </div>
         </div>
         <div>
-          <div class="text-xs text-[var(--ink-muted)]">Cache State</div>
-          <div id="isr-status" class="mt-0.5 font-mono text-sm font-medium text-[var(--ink)]">
-            10s window
+          <div class="text-xs text-[var(--ink-muted)]" data-i18n="isr.cacheState">
+            {messages.en["isr.cacheState"]}
+          </div>
+          <div
+            id="isr-status"
+            class="mt-0.5 font-mono text-sm font-medium text-[var(--ink)]"
+            data-i18n="isr.initialWindow"
+          >
+            {messages.en["isr.initialWindow"]}
           </div>
         </div>
       </div>
@@ -100,15 +135,19 @@ const generationId = crypto.randomUUID().slice(0, 8);
     </section>
 
     <section class="rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5">
-      <h2 class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]">
-        Response Cache Headers Emitted
+      <h2
+        class="m-0 text-xs font-semibold uppercase tracking-wider text-[var(--ink-muted)]"
+        data-i18n="isr.headersHeading"
+      >
+        {messages.en["isr.headersHeading"]}
       </h2>
       <pre class="mt-3 mb-0 overflow-x-auto rounded-xs border border-[var(--border)] bg-[var(--bg)] p-3.5 font-mono text-xs text-[var(--ink)]">Cache-Control: {cacheControl}
 CDN-Cache-Control: {cacheControl}</pre>
-      <p class="mt-4 mb-0 text-xs leading-relaxed text-[var(--ink-muted)]">
-        Time-based revalidation is handled automatically by the edge cache layer. Manual
-        on-demand purge buttons are intentionally excluded. Local dev servers do not sit
-        behind a shared CDN cache, so verify cache hits after deploying to ESA Pages.
+      <p
+        class="mt-4 mb-0 text-xs leading-relaxed text-[var(--ink-muted)]"
+        data-i18n="isr.headersNote"
+      >
+        {messages.en["isr.headersNote"]}
       </p>
     </section>
   </div>
@@ -122,12 +161,20 @@ CDN-Cache-Control: {cacheControl}</pre>
     const generatedMs = Date.parse(root?.dataset.generatedAt ?? "");
     const ttl = Number(root?.dataset.ttl ?? "10");
 
+    const t = (key: string, vars?: Record<string, string | number>) =>
+      window.__esaI18n?.t(key, vars) ?? key;
+
     function tick() {
       const now = Date.now();
-      if (nowEl) nowEl.textContent = new Date(now).toISOString();
+      if (nowEl) {
+        nowEl.removeAttribute("data-i18n");
+        nowEl.textContent = new Date(now).toISOString();
+      }
       if (!Number.isNaN(generatedMs)) {
         const elapsed = Math.max(0, Math.floor((now - generatedMs) / 1000));
-        if (ageEl) ageEl.textContent = `${elapsed}s`;
+        if (ageEl) {
+          ageEl.textContent = t("common.secondsShort", { seconds: elapsed });
+        }
         const pct = Math.min(100, Math.round((elapsed / ttl) * 100));
         if (barEl) {
           barEl.style.width = `${pct}%`;
@@ -136,15 +183,17 @@ CDN-Cache-Control: {cacheControl}</pre>
           }`;
         }
         if (statusEl) {
+          statusEl.removeAttribute("data-i18n");
           statusEl.textContent =
             elapsed >= ttl
-              ? `Expired (${elapsed}s / ${ttl}s) — reload to revalidate`
-              : `Fresh (${elapsed}s / ${ttl}s)`;
+              ? t("isr.statusExpired", { elapsed, ttl })
+              : t("isr.statusFresh", { elapsed, ttl });
         }
       }
     }
 
     tick();
+    window.__esaI18n?.onChange(tick);
     window.setInterval(tick, 1000);
   </script>
 </Layout>
