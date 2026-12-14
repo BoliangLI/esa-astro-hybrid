@@ -25,6 +25,7 @@ const navItems: Array<{ href: string; labelKey: MessageKey }> = [
   { href: "/", labelKey: "nav.overview" },
   { href: "/ssg", labelKey: "nav.ssg" },
   { href: "/isr", labelKey: "nav.isr" },
+  { href: "/isr-route", labelKey: "nav.isrRoute" },
   { href: "/ssr", labelKey: "nav.ssr" },
   { href: "/streaming", labelKey: "nav.streaming" },
   { href: "/image", labelKey: "nav.image" },
@@ -43,49 +44,24 @@ const navItems: Array<{ href: string; labelKey: MessageKey }> = [
   </head>
   <body class="min-h-screen flex flex-col">
     <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/95 backdrop-blur-xs">
-      <div class="mx-auto flex h-14 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
-        <div class="flex items-center gap-3 min-w-0">
-          <a
-            href="/"
-            class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--ink)] no-underline"
-          >
-            <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-[var(--ink)] font-mono text-[11px] font-bold text-white">
-              ESA
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="flex h-11 items-center justify-between gap-4">
+          <div class="flex min-w-0 items-center gap-2.5">
+            <a
+              href="/"
+              class="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight text-[var(--ink)] no-underline"
+            >
+              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm bg-[var(--ink)] font-mono text-[10px] font-bold text-white">
+                ESA
+              </span>
+              <span class="whitespace-nowrap" data-i18n="brand.name">
+                {messages.en["brand.name"]}
+              </span>
+            </a>
+            <span class="hidden whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px] leading-none text-[var(--ink-muted)] sm:inline-block">
+              Astro 7.4
             </span>
-            <span class="truncate" data-i18n="brand.name">
-              {messages.en["brand.name"]}
-            </span>
-          </a>
-          <span class="hidden whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ink-muted)] md:inline-block">
-            Astro 7.4
-          </span>
-        </div>
-
-        <div class="flex items-center gap-2 min-w-0">
-          <nav
-            aria-label={messages.en["a11y.primaryNav"]}
-            data-i18n-aria-label="a11y.primaryNav"
-            class="flex items-center gap-1 overflow-x-auto"
-          >
-            {
-              navItems.map((item) => {
-                const active = currentPath === item.href;
-                return (
-                  <a
-                    href={item.href}
-                    data-i18n={item.labelKey}
-                    class={`whitespace-nowrap rounded-sm px-2.5 py-1.5 text-xs font-medium no-underline transition-colors ${
-                      active
-                        ? "bg-[var(--ink)] text-white"
-                        : "text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
-                    }`}
-                  >
-                    {messages.en[item.labelKey]}
-                  </a>
-                );
-              })
-            }
-          </nav>
+          </div>
 
           <div
             role="group"
@@ -111,6 +87,31 @@ const navItems: Array<{ href: string; labelKey: MessageKey }> = [
             </button>
           </div>
         </div>
+
+        <nav
+          aria-label={messages.en["a11y.primaryNav"]}
+          data-i18n-aria-label="a11y.primaryNav"
+          class="flex flex-wrap items-center gap-1 border-t border-[var(--border)]/60 py-1.5"
+        >
+          {
+            navItems.map((item) => {
+              const active = currentPath === item.href;
+              return (
+                <a
+                  href={item.href}
+                  data-i18n={item.labelKey}
+                  class={`whitespace-nowrap rounded-sm px-2 py-1 text-xs font-medium no-underline transition-colors ${
+                    active
+                      ? "bg-[var(--ink)] text-white"
+                      : "text-[var(--ink-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {messages.en[item.labelKey]}
+                </a>
+              );
+            })
+          }
+        </nav>
       </div>
     </header>
 

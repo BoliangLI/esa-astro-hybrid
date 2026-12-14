@@ -10,13 +10,14 @@ const en = {
   "nav.overview": "Overview",
   "nav.ssg": "SSG",
   "nav.isr": "ISR",
+  "nav.isrRoute": "ISR Route",
   "nav.ssr": "SSR",
   "nav.streaming": "Streaming",
   "nav.image": "Image",
   "nav.api": "API",
   "nav.session": "Session",
   "footer.left": "ESA Astro Hybrid Rendering Template · Alibaba Cloud ESA Pages",
-  "footer.right": "Astro 7 · Server Islands · Built-in Sessions",
+  "footer.right": "Astro 7 · @alicloud-esa/astro · Server Islands",
 
   // Common
   "common.synchronizing": "Synchronizing...",
@@ -29,10 +30,10 @@ const en = {
   "overview.eyebrowRight": "HYBRID RENDERING REFERENCE",
   "overview.title": "ESA Astro Hybrid Rendering Template",
   "overview.description":
-    "A hybrid rendering verification workbench built with Astro 7. Static pages compile at build time by default while individual routes opt into on-demand rendering, edge cache TTL headers, HTML streaming, Server Islands, API endpoints, and built-in server sessions.",
+    "A hybrid rendering verification workbench built with Astro 7 and @alicloud-esa/astro. Static pages compile at build time by default while individual routes opt into on-demand rendering, native Astro.cache ISR, HTML streaming, Server Islands, PCG image optimization, API endpoints, and distributed server sessions.",
   "overview.metaIndexMode": "Index Mode: Static (SSG)",
   "overview.metaBuilt": "Built UTC:",
-  "overview.metaFramework": "Framework: Astro 7.4 · Node Adapter",
+  "overview.metaFramework": "Framework: Astro 7.4 · @alicloud-esa/astro Adapter",
   "overview.matrixHeading": "Route Matrix",
   "overview.routesCount": "{count} routes configured",
   "overview.colRoute": "Route",
@@ -45,9 +46,12 @@ const en = {
   "overview.route.ssg.directive": 'output: "static" (default)',
   "overview.route.ssg.summary":
     "Pre-rendered to static HTML at build time with zero server runtime execution.",
-  "overview.route.isr.mode": "ISR",
+  "overview.route.isr.mode": "ISR (Cache)",
   "overview.route.isr.summary":
-    "On-demand route with edge Cache-Control headers for 10-second time-based revalidation.",
+    "On-demand route backed by @alicloud-esa/astro/cache via Astro.cache.set() for 10-second ISR with 60-second SWR.",
+  "overview.route.isrRoute.mode": "ISR (Route)",
+  "overview.route.isrRoute.summary":
+    "Declarative ISR configured centrally in astro.config.mjs via esa({ isr: { routes } }) with zero page-level cache code.",
   "overview.route.ssr.mode": "SSR",
   "overview.route.ssr.summary":
     "Rendered dynamically per request with incoming header and query parameter inspection.",
@@ -104,11 +108,11 @@ const en = {
     "Only dynamic routes execute inside the server runtime.",
 
   // ISR (isr.astro)
-  "isr.pageTitle": "ISR · Edge Cache Revalidation",
-  "isr.badge": "ISR · 10s s-maxage",
+  "isr.pageTitle": "ISR · Astro.cache Edge Revalidation",
+  "isr.badge": "ISR · Astro.cache (10s)",
   "isr.title": "Incremental Static Regeneration",
   "isr.description":
-    "Astro implements edge ISR through on-demand rendering combined with shared-cache HTTP headers. ESA edge nodes cache this HTML for 10 seconds and serve stale output while revalidating in the background for another 60 seconds.",
+    "Astro 7 configures ISR natively through Astro.cache.set(), automatically wired to ESA PCG L2 storage and edge caching by @alicloud-esa/astro. Responses stay fresh for 10 seconds and serve stale output while revalidating in the background for another 60 seconds.",
   "isr.cachedSnapshot": "Cached Snapshot (UTC)",
   "isr.generationId": "Generation ID",
   "isr.sharedCacheTtl": "Shared Cache TTL",
@@ -119,9 +123,31 @@ const en = {
   "isr.initialWindow": "10s window",
   "isr.statusFresh": "Fresh ({elapsed}s / {ttl}s)",
   "isr.statusExpired": "Expired ({elapsed}s / {ttl}s) — reload to revalidate",
-  "isr.headersHeading": "Response Cache Headers Emitted",
+  "isr.headersHeading": "Astro.cache Policy & Edge Headers",
   "isr.headersNote":
-    "Time-based revalidation is handled automatically by the edge cache layer. Manual on-demand purge buttons are intentionally excluded. Local dev servers do not sit behind a shared CDN cache, so verify cache hits after deploying to ESA Pages.",
+    "Backed by @alicloud-esa/astro/cache (PCG L2 storage + ESA edge CDN). Manual unauthenticated purge buttons are intentionally excluded; configure ESA_REVALIDATE_TOKEN on ESA Pages if you need webhook revalidation via POST /__esa_revalidate.",
+  "isr.inspectorHeading": "Live Cache Response Headers",
+  "isr.inspectorSubtitle":
+    "Fetches the current route with the page’s cookies, bypassing the browser cache, and prints cache-related HTTP response headers here and to the browser console.",
+  "isr.inspectorProbeButton": "Fetch Cache Headers",
+  "isr.inspectorProbing": "Probing...",
+  "isr.inspectorClear": "Clear",
+  "isr.inspectorNotPresent": "(not present)",
+  "isr.inspectorSnapshotId": "Snapshot",
+  "isr.inspectorHistoryHeading": "Recent Probe Log ({count})",
+  "isr.inspectorError": "Failed to inspect response headers",
+  "isr.switchToRoute": "Compare: esa({ isr.routes }) →",
+
+  // Declarative ISR (isr-route.astro)
+  "isrRoute.pageTitle": "ISR · Adapter isr.routes",
+  "isrRoute.badge": "ISR · esa({ isr.routes })",
+  "isrRoute.title": "Declarative Route ISR (adapter isr.routes)",
+  "isrRoute.description":
+    "This page declares no Astro.cache.set() calls or manual cache headers. Its 10-second TTL, 60-second SWR window, and cache tag are configured centrally in astro.config.mjs via adapter: esa({ isr: { routes } }) and share the exact same PCG L2 cache and revalidation pipeline as Astro.cache.",
+  "isrRoute.switchToCache": "Compare: Astro.cache.set() →",
+  "isrRoute.configHeading": "Adapter Declarative ISR Config",
+  "isrRoute.configNote":
+    "Outer @alicloud-esa/astro middleware matches /isr-route from esa({ isr: { routes } }), stores rendered HTML in PCG L2 storage, emits CDN-Cache-Control / Cache-Control / Cache-Tag, and supports on-demand invalidation via POST /__esa_revalidate (with ESA_REVALIDATE_TOKEN) or Astro cache.invalidate().",
 
   // SSR (ssr.astro)
   "ssr.pageTitle": "SSR · Server-Side Rendering",
@@ -180,7 +206,7 @@ const en = {
   "image.card1.title": "01 · Remote Image",
   "image.card1.desc1": "External HTTPS PNG (1004 × 986) authorized in",
   "image.card1.desc2":
-    ", resized to 502 × 493 and converted to WebP at quality 75 via",
+    ", resized to 640 × 629 and converted to WebP at quality 75 via",
   "image.card1.desc3": ".",
   "image.card2.title": "02 · Static Import",
   "image.card2.desc1": "Imported from",
@@ -191,8 +217,29 @@ const en = {
   "image.card3.desc2": "(1280 × 800). In Astro,",
   "image.card3.desc3": "relative paths bypass",
   "image.card3.desc4": "and serve the static file directly.",
+  "image.telemetryOriginal": "Original",
   "image.telemetryDecoded": "Decoded",
+  "image.telemetryRendered": "Rendered (CSS)",
+  "image.telemetrySize": "Format / Size",
   "image.telemetryUrl": "Resolved URL",
+  "image.resize.eyebrow": "SAME-IMAGE RESIZE COMPARISON",
+  "image.resize.heading": "Resize Effect (64px → 256px → 640px)",
+  "image.resize.desc":
+    "Uses the same 1280 × 800 source PNG at three target widths (quality 75, WebP), rendered at raw pixel dimensions without CSS scaling.",
+  "image.resize.modeActual": "Actual Size (1:1)",
+  "image.resize.modeEqual": "Equal Width (Compare Clarity)",
+  "image.resize.tier1": "Small · 64 × 40",
+  "image.resize.tier2": "Medium · 256 × 160",
+  "image.resize.tier3": "Large · 640 × 400",
+  "image.quality.eyebrow": "SAME-IMAGE QUALITY COMPARISON",
+  "image.quality.heading": "Quality Effect (q=5 vs q=50 vs q=95)",
+  "image.quality.desc":
+    "Same 1280 × 800 source resized to 256 × 160 WebP across three quality levels, placed side by side at raw pixel dimensions.",
+  "image.quality.zoomOff": "1× Normal",
+  "image.quality.zoomOn": "2.5× Detail Zoom",
+  "image.quality.tierLow": "Low · quality=5",
+  "image.quality.tierMid": "Balanced · quality=50",
+  "image.quality.tierHigh": "High · quality=95",
   "image.matrixHeading": "Optimization Matrix",
   "image.colSourceType": "Source Type",
   "image.colInput": "Input",
@@ -278,13 +325,14 @@ const zh: Record<MessageKey, string> = {
   "nav.overview": "概览",
   "nav.ssg": "SSG",
   "nav.isr": "ISR",
+  "nav.isrRoute": "路由 ISR",
   "nav.ssr": "SSR",
   "nav.streaming": "流式渲染",
   "nav.image": "图片优化",
   "nav.api": "API",
   "nav.session": "会话状态",
   "footer.left": "ESA Astro 混合渲染模板 · 阿里云 ESA Pages",
-  "footer.right": "Astro 7 · 服务端群岛 · 内置会话",
+  "footer.right": "Astro 7 · @alicloud-esa/astro · 服务端群岛",
 
   // Common
   "common.synchronizing": "同步中...",
@@ -297,10 +345,10 @@ const zh: Record<MessageKey, string> = {
   "overview.eyebrowRight": "混合渲染参考模板",
   "overview.title": "ESA Astro 混合渲染模板",
   "overview.description":
-    "基于 Astro 7 构建的混合渲染验证工作台。静态页面默认在构建期预渲染，各独立路由可按需启用服务端实时渲染、边缘缓存 TTL 响应头、HTML 流式输出、服务端群岛、API 接口以及内置服务端会话。",
+    "基于 Astro 7 与 @alicloud-esa/astro 构建的混合渲染验证工作台。静态页面默认在构建期预渲染，各独立路由可按需启用服务端实时渲染、原生 Astro.cache ISR、HTML 流式输出、服务端群岛、PCG 图片优化、API 接口以及分布式服务端会话。",
   "overview.metaIndexMode": "首页模式：静态预渲染 (SSG)",
   "overview.metaBuilt": "构建时间 (UTC)：",
-  "overview.metaFramework": "框架：Astro 7.4 · Node 适配器",
+  "overview.metaFramework": "框架：Astro 7.4 · @alicloud-esa/astro 适配器",
   "overview.matrixHeading": "路由矩阵",
   "overview.routesCount": "已配置 {count} 个路由",
   "overview.colRoute": "路由",
@@ -313,9 +361,12 @@ const zh: Record<MessageKey, string> = {
   "overview.route.ssg.directive": 'output: "static"（默认）',
   "overview.route.ssg.summary":
     "在构建时预渲染为静态 HTML，运行时无需服务端执行。",
-  "overview.route.isr.mode": "ISR",
+  "overview.route.isr.mode": "ISR (Cache)",
   "overview.route.isr.summary":
-    "按需渲染路由配合边缘 Cache-Control 响应头，实现 10 秒定时再验证。",
+    "基于 @alicloud-esa/astro/cache 与原生 Astro.cache.set() 实现 10 秒定时 ISR 与 60 秒后台再验证。",
+  "overview.route.isrRoute.mode": "ISR (Route)",
+  "overview.route.isrRoute.summary":
+    "在 astro.config.mjs 中通过 adapter: esa({ isr: { routes } }) 声明式配置 ISR，页面代码零缓存侵入。",
   "overview.route.ssr.mode": "SSR",
   "overview.route.ssr.summary":
     "每次请求动态渲染，实时展示入站请求头与查询参数。",
@@ -369,11 +420,11 @@ const zh: Record<MessageKey, string> = {
   "ssg.profile3.note": "仅标记为动态的路由在服务端运行时中执行。",
 
   // ISR (isr.astro)
-  "isr.pageTitle": "ISR · 边缘缓存再验证",
-  "isr.badge": "ISR · 10s s-maxage",
+  "isr.pageTitle": "ISR · Astro.cache 边缘再验证",
+  "isr.badge": "ISR · Astro.cache (10s)",
   "isr.title": "增量静态再生 (ISR)",
   "isr.description":
-    "Astro 通过按需渲染结合共享缓存 HTTP 响应头实现边缘 ISR。ESA 边缘节点会将该 HTML 缓存 10 秒，并在接下来的 60 秒内返回旧缓存的同时于后台异步再验证。",
+    "Astro 7 通过原生 Astro.cache.set() 声明 ISR 策略，并由 @alicloud-esa/astro 自动对接 ESA PCG L2 存储与边缘缓存。响应在 10 秒内保持新鲜，并在随后 60 秒内返回旧快照的同时于后台异步再验证。",
   "isr.cachedSnapshot": "缓存快照 (UTC)",
   "isr.generationId": "生成 ID",
   "isr.sharedCacheTtl": "共享缓存 TTL",
@@ -384,9 +435,31 @@ const zh: Record<MessageKey, string> = {
   "isr.initialWindow": "10 秒窗口",
   "isr.statusFresh": "有效命中（{elapsed} 秒 / {ttl} 秒）",
   "isr.statusExpired": "已过期（{elapsed} 秒 / {ttl} 秒）— 刷新以触发再验证",
-  "isr.headersHeading": "响应输出的缓存头",
+  "isr.headersHeading": "Astro.cache 策略与边缘缓存头",
   "isr.headersNote":
-    "基于时间的再验证由边缘缓存层自动处理，本模板未提供手动清除缓存按钮。本地开发服务器不经过共享 CDN 缓存，请部署至 ESA Pages 后验证缓存命中效果。",
+    "底层由 @alicloud-esa/astro/cache 自动对接 PCG L2 存储与 ESA 边缘缓存，本模板未提供未鉴权的手动清缓存按钮；如需按需刷新，可在 ESA Pages 配置 ESA_REVALIDATE_TOKEN 后调用 POST /__esa_revalidate。",
+  "isr.inspectorHeading": "实时缓存响应头调试",
+  "isr.inspectorSubtitle":
+    "对当前路由携带页面 Cookie 发起 GET 请求（绕过浏览器本地缓存），在下方及浏览器 Console 中打印每次请求的缓存相关响应头。",
+  "isr.inspectorProbeButton": "探测缓存响应头",
+  "isr.inspectorProbing": "探测中...",
+  "isr.inspectorClear": "清空",
+  "isr.inspectorNotPresent": "（未返回）",
+  "isr.inspectorSnapshotId": "快照 ID",
+  "isr.inspectorHistoryHeading": "最近请求记录（{count}）",
+  "isr.inspectorError": "获取响应头失败",
+  "isr.switchToRoute": "对比：esa({ isr.routes }) →",
+
+  // Declarative ISR (isr-route.astro)
+  "isrRoute.pageTitle": "ISR · Adapter isr.routes 声明式缓存",
+  "isrRoute.badge": "ISR · esa({ isr.routes })",
+  "isrRoute.title": "声明式路由 ISR（adapter isr.routes）",
+  "isrRoute.description":
+    "本页面未调用 Astro.cache.set()，也未手写任何缓存响应头。10 秒 TTL、60 秒 SWR 窗口与缓存标签均在 astro.config.mjs 中通过 adapter: esa({ isr: { routes } }) 集中声明，并与 Astro.cache 共享同一套 PCG L2 缓存与失效链路。",
+  "isrRoute.switchToCache": "对比：Astro.cache.set() →",
+  "isrRoute.configHeading": "Adapter 声明式 ISR 配置",
+  "isrRoute.configNote":
+    "外层 @alicloud-esa/astro 适配器中间件匹配 esa({ isr: { routes } }) 中的 /isr-route 规则，将渲染结果写入 PCG L2 存储并下发 CDN-Cache-Control / Cache-Control / Cache-Tag，支持通过 POST /__esa_revalidate（配置 ESA_REVALIDATE_TOKEN）或原生 cache.invalidate() 按需失效。",
 
   // SSR (ssr.astro)
   "ssr.pageTitle": "SSR · 服务端渲染",
@@ -446,7 +519,7 @@ const zh: Record<MessageKey, string> = {
   "image.card1.desc1": "已在",
   "image.card1.desc2":
     " 中授权的外部 HTTPS PNG（1004 × 986），经由",
-  "image.card1.desc3": " 缩放为 502 × 493 并以 75 质量转为 WebP。",
+  "image.card1.desc3": " 缩放为 640 × 629 并以 75 质量转为 WebP。",
   "image.card2.title": "02 · 静态导入",
   "image.card2.desc1": "导入自",
   "image.card2.desc2": "（1280 × 800），在",
@@ -456,8 +529,29 @@ const zh: Record<MessageKey, string> = {
   "image.card3.desc2": "（1280 × 800）引用。在 Astro 中，",
   "image.card3.desc3": "下的相对路径会绕过",
   "image.card3.desc4": "并直接返回静态文件。",
+  "image.telemetryOriginal": "原图尺寸",
   "image.telemetryDecoded": "解码尺寸",
+  "image.telemetryRendered": "渲染尺寸 (CSS)",
+  "image.telemetrySize": "格式 / 体积",
   "image.telemetryUrl": "解析地址",
+  "image.resize.eyebrow": "同图缩放效果对比",
+  "image.resize.heading": "缩放对比（64px → 256px → 640px）",
+  "image.resize.desc":
+    "使用同一张 1280 × 800 原图，固定 quality=75 与 WebP 格式输出三个宽度，按返回图片的真实像素尺寸直接渲染，不做 CSS 缩放。",
+  "image.resize.modeActual": "实际像素大小 (1:1)",
+  "image.resize.modeEqual": "同宽放大检视清晰度",
+  "image.resize.tier1": "小图 · 64 × 40",
+  "image.resize.tier2": "中图 · 256 × 160",
+  "image.resize.tier3": "大图 · 640 × 400",
+  "image.quality.eyebrow": "同图质量压缩对比",
+  "image.quality.heading": "质量对比（q=5 vs q=50 vs q=95）",
+  "image.quality.desc":
+    "同一张图固定输出 256 × 160 WebP，并排对比三档质量参数，按真实像素尺寸直接渲染。",
+  "image.quality.zoomOff": "1× 正常视图",
+  "image.quality.zoomOn": "2.5× 细节放大",
+  "image.quality.tierLow": "低质量 · quality=5",
+  "image.quality.tierMid": "均衡 · quality=50",
+  "image.quality.tierHigh": "高质量 · quality=95",
   "image.matrixHeading": "优化策略矩阵",
   "image.colSourceType": "图片来源",
   "image.colInput": "输入路径",

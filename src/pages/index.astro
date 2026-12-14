@@ -23,8 +23,15 @@ const routes: Array<{
     path: "/isr",
     modeKey: "overview.route.isr.mode",
     badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
-    directive: "s-maxage=10, stale-while-revalidate=60",
+    directive: "Astro.cache.set({ maxAge: 10, swr: 60 })",
     summaryKey: "overview.route.isr.summary",
+  },
+  {
+    path: "/isr-route",
+    modeKey: "overview.route.isrRoute.mode",
+    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+    directive: 'esa({ isr: { routes: { "/isr-route": { expiration: 10, swr: 60 } } } })',
+    summaryKey: "overview.route.isrRoute.summary",
   },
   {
     path: "/ssr",
@@ -58,7 +65,7 @@ const routes: Array<{
     path: "/session",
     modeKey: "overview.route.session.mode",
     badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
-    directive: "Astro.session + sessionDrivers",
+    directive: "Astro.session (@alicloud-esa/astro)",
     summaryKey: "overview.route.session.summary",
   },
 ];

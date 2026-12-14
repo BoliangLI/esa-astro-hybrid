@@ -1,11 +1,27 @@
-import { defineConfig, sessionDrivers } from "astro/config";
-import node from "@astrojs/node";
+import { defineConfig } from "astro/config";
+import esa from "@alicloud-esa/astro";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   output: "static",
-  adapter: node({
-    mode: "standalone",
+  adapter: esa({
+    isr: {
+      routes: {
+        "/isr-route": {
+          expiration: 10,
+          swr: 60,
+          tags: ["isr-route-demo"],
+        },
+      },
+    },
+    headers: [
+      {
+        source: "/api/(.*)",
+        headers: {
+          "x-esa-template": "astro-hybrid",
+        },
+      },
+    ],
   }),
   image: {
     remotePatterns: [
@@ -15,10 +31,9 @@ export default defineConfig({
       },
     ],
   },
-  session: {
-    driver: sessionDrivers.memory(),
-  },
   vite: {
+    // Keep send's CommonJS dependencies in the standalone FC server bundle.
+    ssr: { noExternal: ["debug", "ms"] },
     plugins: [tailwindcss()],
   },
 });
