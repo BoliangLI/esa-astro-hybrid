@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   output: "static",
   adapter: esa({
+    imageService: true,
     isr: {
       routes: {
         "/isr-route": {

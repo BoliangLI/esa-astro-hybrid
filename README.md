@@ -12,9 +12,9 @@ A hybrid rendering reference template built with Astro 7 and `@alicloud-esa/astr
 | `/isr-route` | ISR (Route) | Declarative `adapter: esa({ isr: { routes: { "/isr-route": { expiration: 10, swr: 60, tags: ["isr-route-demo"] } } } })` |
 | `/ssr` | SSR | `export const prerender = false`, live headers and query parameters |
 | `/streaming` | Streaming | Inline HTML streaming chunks + Astro Server Island (`server:defer`) |
-| `/image` | Image | `astro:assets` (`/_image`) proxied to ESA PCG image optimization |
+| `/image` | Image | `astro:assets` (`/_image`) proxied to ESA image optimization |
 | `/api-demo` | API Routes | Interactive workbench for `GET /api/time` and `POST /api/echo` |
-| `/session` | Astro Session | Built-in `Astro.session` API automatically backed by `@alicloud-esa/astro` PCG session storage |
+| `/session` | Astro Session | Built-in `Astro.session` API with session storage provided by `@alicloud-esa/astro` |
 
 ## Development
 
@@ -25,9 +25,8 @@ npm ci
 npm run dev
 ```
 
-## ESA PCG Build & Local Preview
+## Build
 
 ```bash
-npx pcg build --framework astro
-npx pcg serve --port 3000
+npm run build
 ```

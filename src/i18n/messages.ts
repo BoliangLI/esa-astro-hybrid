@@ -26,11 +26,13 @@ const en = {
   "common.secondsShort": "{seconds}s",
 
   // Overview (index.astro)
-  "overview.eyebrowLeft": "ALIBABA CLOUD ESA PAGES",
-  "overview.eyebrowRight": "HYBRID RENDERING REFERENCE",
-  "overview.title": "ESA Astro Hybrid Rendering Template",
+  "overview.eyebrowLeft": "ESA Pages",
+  "overview.eyebrowRight": "Hybrid rendering",
+  "hero.routes": "Explore routes",
+  "hero.ssr": "Try SSR",
+  "overview.title": "Astro",
   "overview.description":
-    "A hybrid rendering verification workbench built with Astro 7 and @alicloud-esa/astro. Static pages compile at build time by default while individual routes opt into on-demand rendering, native Astro.cache ISR, HTML streaming, Server Islands, PCG image optimization, API endpoints, and distributed server sessions.",
+    "Start with static HTML. Explore on-demand rendering, image optimization and sessions.",
   "overview.metaIndexMode": "Index Mode: Static (SSG)",
   "overview.metaBuilt": "Built UTC:",
   "overview.metaFramework": "Framework: Astro 7.4 · @alicloud-esa/astro Adapter",
@@ -112,7 +114,7 @@ const en = {
   "isr.badge": "ISR · Astro.cache (10s)",
   "isr.title": "Incremental Static Regeneration",
   "isr.description":
-    "Astro 7 configures ISR natively through Astro.cache.set(), automatically wired to ESA PCG L2 storage and edge caching by @alicloud-esa/astro. Responses stay fresh for 10 seconds and serve stale output while revalidating in the background for another 60 seconds.",
+    "Astro.cache.set() keeps this page fresh for 10 seconds. For the next 60 seconds, a request can return the previous snapshot while the page refreshes in the background.",
   "isr.cachedSnapshot": "Cached Snapshot (UTC)",
   "isr.generationId": "Generation ID",
   "isr.sharedCacheTtl": "Shared Cache TTL",
@@ -125,7 +127,7 @@ const en = {
   "isr.statusExpired": "Expired ({elapsed}s / {ttl}s) — reload to revalidate",
   "isr.headersHeading": "Astro.cache Policy & Edge Headers",
   "isr.headersNote":
-    "Backed by @alicloud-esa/astro/cache (PCG L2 storage + ESA edge CDN). Manual unauthenticated purge buttons are intentionally excluded; configure ESA_REVALIDATE_TOKEN on ESA Pages if you need webhook revalidation via POST /__esa_revalidate.",
+    "The @alicloud-esa/astro adapter applies this policy to the edge cache. To refresh the page on demand, configure ESA_REVALIDATE_TOKEN on ESA Pages and send an authenticated POST request to /__esa_revalidate.",
   "isr.inspectorHeading": "Live Cache Response Headers",
   "isr.inspectorSubtitle":
     "Fetches the current route with the page’s cookies, bypassing the browser cache, and prints cache-related HTTP response headers here and to the browser console.",
@@ -143,11 +145,11 @@ const en = {
   "isrRoute.badge": "ISR · esa({ isr.routes })",
   "isrRoute.title": "Declarative Route ISR (adapter isr.routes)",
   "isrRoute.description":
-    "This page declares no Astro.cache.set() calls or manual cache headers. Its 10-second TTL, 60-second SWR window, and cache tag are configured centrally in astro.config.mjs via adapter: esa({ isr: { routes } }) and share the exact same PCG L2 cache and revalidation pipeline as Astro.cache.",
+    "This route uses the same cache policy as the Astro.cache example. The 10-second TTL, 60-second stale-while-revalidate window and cache tag are defined in astro.config.mjs using esa({ isr: { routes } }).",
   "isrRoute.switchToCache": "Compare: Astro.cache.set() →",
   "isrRoute.configHeading": "Adapter Declarative ISR Config",
   "isrRoute.configNote":
-    "Outer @alicloud-esa/astro middleware matches /isr-route from esa({ isr: { routes } }), stores rendered HTML in PCG L2 storage, emits CDN-Cache-Control / Cache-Control / Cache-Tag, and supports on-demand invalidation via POST /__esa_revalidate (with ESA_REVALIDATE_TOKEN) or Astro cache.invalidate().",
+    "The @alicloud-esa/astro adapter caches the HTML for /isr-route and sets CDN-Cache-Control, Cache-Control and Cache-Tag. To refresh on demand, use cache.invalidate() or send an authenticated POST request to /__esa_revalidate with ESA_REVALIDATE_TOKEN.",
 
   // SSR (ssr.astro)
   "ssr.pageTitle": "SSR · Server-Side Rendering",
@@ -184,7 +186,7 @@ const en = {
   "streaming.rowDelay": "Simulated Delay",
   "streaming.rowRuntime": "Server Runtime",
   "streaming.stage3.number": "03 · SERVER ISLAND",
-  "streaming.stage3.fallbackLoading": "Loading deferred island (~1100 ms)...",
+  "streaming.stage3.fallbackLoading": "Loading deferred island (~1600 ms)...",
   "streaming.stage3.title": "Deferred Component (server:defer)",
   "streaming.islandRenderId": "Island Render ID",
   "streaming.islandDelay": "Simulated Delay",
@@ -341,11 +343,13 @@ const zh: Record<MessageKey, string> = {
   "common.secondsShort": "{seconds} 秒",
 
   // Overview (index.astro)
-  "overview.eyebrowLeft": "阿里云 ESA PAGES",
-  "overview.eyebrowRight": "混合渲染参考模板",
-  "overview.title": "ESA Astro 混合渲染模板",
+  "overview.eyebrowLeft": "ESA Pages",
+  "overview.eyebrowRight": "混合渲染",
+  "hero.routes": "浏览路由",
+  "hero.ssr": "体验 SSR",
+  "overview.title": "Astro",
   "overview.description":
-    "基于 Astro 7 与 @alicloud-esa/astro 构建的混合渲染验证工作台。静态页面默认在构建期预渲染，各独立路由可按需启用服务端实时渲染、原生 Astro.cache ISR、HTML 流式输出、服务端群岛、PCG 图片优化、API 接口以及分布式服务端会话。",
+    "从静态 HTML 出发，体验按需渲染、图片优化与会话管理。",
   "overview.metaIndexMode": "首页模式：静态预渲染 (SSG)",
   "overview.metaBuilt": "构建时间 (UTC)：",
   "overview.metaFramework": "框架：Astro 7.4 · @alicloud-esa/astro 适配器",
@@ -424,7 +428,7 @@ const zh: Record<MessageKey, string> = {
   "isr.badge": "ISR · Astro.cache (10s)",
   "isr.title": "增量静态再生 (ISR)",
   "isr.description":
-    "Astro 7 通过原生 Astro.cache.set() 声明 ISR 策略，并由 @alicloud-esa/astro 自动对接 ESA PCG L2 存储与边缘缓存。响应在 10 秒内保持新鲜，并在随后 60 秒内返回旧快照的同时于后台异步再验证。",
+    "本页通过 Astro.cache.set() 设置缓存策略。缓存的前 10 秒内直接返回当前快照。随后的 60 秒内，访问页面时可先返回旧快照，同时在后台生成新快照。",
   "isr.cachedSnapshot": "缓存快照 (UTC)",
   "isr.generationId": "生成 ID",
   "isr.sharedCacheTtl": "共享缓存 TTL",
@@ -437,7 +441,7 @@ const zh: Record<MessageKey, string> = {
   "isr.statusExpired": "已过期（{elapsed} 秒 / {ttl} 秒）— 刷新以触发再验证",
   "isr.headersHeading": "Astro.cache 策略与边缘缓存头",
   "isr.headersNote":
-    "底层由 @alicloud-esa/astro/cache 自动对接 PCG L2 存储与 ESA 边缘缓存，本模板未提供未鉴权的手动清缓存按钮；如需按需刷新，可在 ESA Pages 配置 ESA_REVALIDATE_TOKEN 后调用 POST /__esa_revalidate。",
+    "@alicloud-esa/astro 适配器将此策略应用于边缘缓存。如需按需刷新，请在 ESA Pages 配置 ESA_REVALIDATE_TOKEN，再向 /__esa_revalidate 发送带身份验证的 POST 请求。",
   "isr.inspectorHeading": "实时缓存响应头调试",
   "isr.inspectorSubtitle":
     "对当前路由携带页面 Cookie 发起 GET 请求（绕过浏览器本地缓存），在下方及浏览器 Console 中打印每次请求的缓存相关响应头。",
@@ -455,11 +459,11 @@ const zh: Record<MessageKey, string> = {
   "isrRoute.badge": "ISR · esa({ isr.routes })",
   "isrRoute.title": "声明式路由 ISR（adapter isr.routes）",
   "isrRoute.description":
-    "本页面未调用 Astro.cache.set()，也未手写任何缓存响应头。10 秒 TTL、60 秒 SWR 窗口与缓存标签均在 astro.config.mjs 中通过 adapter: esa({ isr: { routes } }) 集中声明，并与 Astro.cache 共享同一套 PCG L2 缓存与失效链路。",
+    "本页与 Astro.cache 示例采用相同的缓存策略。10 秒缓存有效期、60 秒后台更新窗口和缓存标签都在 astro.config.mjs 中通过 esa({ isr: { routes } }) 配置。",
   "isrRoute.switchToCache": "对比：Astro.cache.set() →",
   "isrRoute.configHeading": "Adapter 声明式 ISR 配置",
   "isrRoute.configNote":
-    "外层 @alicloud-esa/astro 适配器中间件匹配 esa({ isr: { routes } }) 中的 /isr-route 规则，将渲染结果写入 PCG L2 存储并下发 CDN-Cache-Control / Cache-Control / Cache-Tag，支持通过 POST /__esa_revalidate（配置 ESA_REVALIDATE_TOKEN）或原生 cache.invalidate() 按需失效。",
+    "@alicloud-esa/astro 适配器缓存 /isr-route 的 HTML，并设置 CDN-Cache-Control、Cache-Control 和 Cache-Tag 响应头。可调用 cache.invalidate() 按需刷新，也可使用 ESA_REVALIDATE_TOKEN 向 /__esa_revalidate 发送 POST 请求。",
 
   // SSR (ssr.astro)
   "ssr.pageTitle": "SSR · 服务端渲染",
@@ -496,7 +500,7 @@ const zh: Record<MessageKey, string> = {
   "streaming.rowDelay": "模拟延迟",
   "streaming.rowRuntime": "服务端运行时",
   "streaming.stage3.number": "03 · 服务端群岛",
-  "streaming.stage3.fallbackLoading": "正在加载延迟群岛（约 1100 ms）...",
+  "streaming.stage3.fallbackLoading": "正在加载延迟群岛（约 1600 ms）...",
   "streaming.stage3.title": "延迟渲染组件 (server:defer)",
   "streaming.islandRenderId": "群岛渲染 ID",
   "streaming.islandDelay": "模拟延迟",

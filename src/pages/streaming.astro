@@ -54,16 +54,16 @@ const shellIso = new Date(shellStartMs).toISOString();
       <StreamedChunk
         stageKey="streaming.stage2.number"
         titleKey="streaming.stage2.title"
-        delayMs={850}
+        delayMs={900}
         shellStartMs={shellStartMs}
         rows={[
           { labelKey: "streaming.rowMechanism", valueKey: "streaming.rowMechanismValue" },
-          { labelKey: "streaming.rowDelay", value: "850 ms" },
+          { labelKey: "streaming.rowDelay", value: "900 ms" },
           { labelKey: "streaming.rowRuntime", value: `Node ${process.version}` },
         ]}
       />
 
-      <DeferredIsland server:defer delayMs={1100}>
+      <DeferredIsland server:defer delayMs={1600}>
         <div
           slot="fallback"
           class="rounded-sm border border-dashed border-[var(--accent-border)] bg-[var(--surface)] p-5"

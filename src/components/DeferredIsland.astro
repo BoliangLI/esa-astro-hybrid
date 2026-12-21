@@ -7,7 +7,7 @@ interface Props {
   delayMs?: number;
 }
 
-const { delayMs = 1100 } = Astro.props;
+const { delayMs = 1600 } = Astro.props;
 
 await new Promise((resolve) => setTimeout(resolve, delayMs));
 const islandRenderedAt = new Date().toISOString();
