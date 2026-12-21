@@ -285,6 +285,8 @@ const en = {
   "session.descPart1": "Demonstrates Astro's native",
   "session.descPart2":
     "storage API. Only an opaque session ID cookie travels to the browser while state remains on the server. Reload this page to watch the visit counter increment.",
+  "session.httpsNotice":
+    "Use HTTPS on the deployed site. Over HTTP, form submissions may be rejected and the browser cannot save the secure session cookie.",
   "session.feedbackReset":
     "Previous session destroyed. A fresh session has been initialized for this browser.",
   "session.feedbackProfile":
@@ -599,6 +601,8 @@ const zh: Record<MessageKey, string> = {
   "session.descPart1": "演示 Astro 原生",
   "session.descPart2":
     "存储 API。浏览器仅保存不透明的会话 ID Cookie，状态数据保留在服务端。刷新本页即可观察访问计数器递增。",
+  "session.httpsNotice":
+    "部署后请使用 HTTPS 访问。通过 HTTP 提交表单可能会被拒绝，浏览器也无法保存带 Secure 标记的会话 Cookie。",
   "session.feedbackReset":
     "原有会话已销毁，已为当前浏览器初始化全新会话。",
   "session.feedbackProfile": "已更新会话资料：{displayName}（{role}）。",

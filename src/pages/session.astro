@@ -10,25 +10,12 @@ interface SessionNote {
   at: string;
 }
 
-// Astro uses Secure cookies in production. Only the anonymous HTTP demo
-// needs an override. Keep the native cookie settings on HTTPS.
-function syncDemoCookie() {
-  if (Astro.url.protocol !== "http:" || !Astro.session) return;
-  const options = { path: "/", httpOnly: true, sameSite: "lax" } as const;
-  if (Astro.session.sessionID) {
-    Astro.cookies.set("astro-session", Astro.session.sessionID, options);
-  } else {
-    Astro.cookies.delete("astro-session", options);
-  }
-}
-
 if (Astro.request.method === "POST" && Astro.session) {
   const formData = await Astro.request.formData();
   const intent = String(formData.get("intent") ?? "");
 
   if (intent === "destroy") {
     Astro.session.destroy();
-    syncDemoCookie();
     return Astro.redirect("/session?reset=1");
   }
 
@@ -38,7 +25,6 @@ if (Astro.request.method === "POST" && Astro.session) {
     Astro.session.set("displayName", displayName || "Guest");
     Astro.session.set("role", role);
     Astro.session.set("updatedAt", new Date().toISOString());
-    syncDemoCookie();
     return Astro.redirect("/session?saved=profile");
   }
 
@@ -53,7 +39,6 @@ if (Astro.request.method === "POST" && Astro.session) {
       };
       Astro.session.set("notes", [entry, ...existing].slice(0, 8));
       Astro.session.set("updatedAt", entry.at);
-      syncDemoCookie();
       return Astro.redirect("/session?saved=note");
     }
     return Astro.redirect("/session?saved=empty-note");
@@ -63,7 +48,6 @@ if (Astro.request.method === "POST" && Astro.session) {
 const previousVisits = (await Astro.session?.get<number>("visits")) ?? 0;
 const visits = previousVisits + 1;
 Astro.session?.set("visits", visits);
-syncDemoCookie();
 
 const displayName = (await Astro.session?.get<string>("displayName")) ?? "Guest";
 const role = (await Astro.session?.get<string>("role")) ?? "viewer";
@@ -143,6 +127,9 @@ const snapshot = {
           Astro.session
         </code>{" "}
         <span data-i18n="session.descPart2">{messages.en["session.descPart2"]}</span>
+      </p>
+      <p data-i18n="session.httpsNotice" class="mt-4 border-l-2 border-[var(--accent)] pl-3 text-sm font-medium leading-relaxed text-[var(--ink)]">
+        {messages.en["session.httpsNotice"]}
       </p>
     </header>
 
