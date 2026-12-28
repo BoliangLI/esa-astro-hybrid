@@ -10,11 +10,13 @@ const STALE_WINDOW_SECONDS = 60;
 const CACHE_TAG = "isr-demo";
 const cacheDirective = `Astro.cache.set({ maxAge: ${REVALIDATE_SECONDS}, swr: ${STALE_WINDOW_SECONDS}, tags: ["${CACHE_TAG}"] })`;
 
-Astro.cache.set({
-  maxAge: REVALIDATE_SECONDS,
-  swr: STALE_WINDOW_SECONDS,
-  tags: [CACHE_TAG],
-});
+if (Astro.cache.enabled) {
+  Astro.cache.set({
+    maxAge: REVALIDATE_SECONDS,
+    swr: STALE_WINDOW_SECONDS,
+    tags: [CACHE_TAG],
+  });
+}
 
 const generatedAt = new Date().toISOString();
 const generationId = crypto.randomUUID().slice(0, 8);
